@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALFA RENT A CAR KIRIKKALE</title>
+  <meta name="description" content="Kırıkkale'de güvenilir ve konforlu araç kiralama hizmeti - ALFA RENT A CAR KIRIKKALE." />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    :root {
+      --red: #c8102e;
+      --black: #121212;
+      --gray: #f4f4f4;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--gray);
+      color: var(--black);
+      transition: background 0.3s;
+    }
+
+    header {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=1500&q=80') center/cover;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      animation: fadeIn 1.5s ease-in-out;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      color: var(--red);
+      letter-spacing: 2px;
+      animation: slideDown 1s ease-out;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      color: #ddd;
+      margin-top: 10px;
+      max-width: 600px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    nav {
+      background: var(--black);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      display: block;
+      width: 0%;
+      height: 2px;
+      background: var(--red);
+      transition: width 0.3s;
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    section {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--red);
+      margin-bottom: 30px;
+      font-size: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    h2::after {
+      content: '';
+      width: 50%;
+      height: 3px;
+      background: var(--red);
+      display: block;
+      margin: 5px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    .about, .contact, .reviews, #cars {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .about:hover, .contact:hover, .reviews:hover, #cars:hover {
+      transform: translateY(-5px);
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .car {
+      background: #f9f9f9;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .car:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .car h3 {
+      color: var(--red);
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      transition: color 0.3s;
+    }
+
+    .car:hover h3 {
+      color: #a10d25;
+    }
+
+    .car p {
+      font-size: 0.95rem;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .reviews .review {
+      margin-bottom: 20px;
+      border-left: 4px solid var(--red);
+      padding-left: 15px;
+      transition: transform 0.3s;
+    }
+
+    .review:hover {
+      transform: translateX(5px);
+    }
+
+    .review p {
+      font-style: italic;
+      color: #333;
+    }
+
+    .review span {
+      display: block;
+      text-align: right;
+      color: var(--red);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .contact a {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      padding: 12px 25px;
+      border-radius: 5px;
+      margin-top: 10px;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .contact a:hover {
+      background: #a10d25;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: var(--black);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 40px;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #25d366;
+      color: white;
+      border-radius: 50%;
+      width: 55px;
+      height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      text-decoration: none;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+      z-index: 999;
+    }
+
+    .whatsapp:hover {
+      transform: scale(1.1);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideDown {
+      from {transform: translateY(-50px); opacity: 0;}
+      to {transform: translateY(0); opacity: 1;}
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ALFA RENT A CAR</h1>
+    <p>Kırıkkale'de Güvenilir, Konforlu ve Uygun Fiyatlı Araç Kiralama Hizmeti</p>
+  </header>
+
+  <nav>
+    <a href="#about">Hakkımızda</a>
+    <a href="#cars">Araçlarımız</a>
+    <a href="#reviews">Yorumlar</a>
+    <a href="#map">Harita</a>
+    <a href="#contact">İletişim</a>
+  </nav>
+
+  <section id="about" class="about">
+    <h2>Hakkımızda</h2>
+    <p>
+      ALFA RENT A CAR, Kırıkkale’de güvenilir ve konforlu araç kiralama hizmeti sunmaktadır. 
+      Misyonumuz, müşterilerimize güvenli, temiz ve konforlu araçlarla en iyi kiralama deneyimini yaşatmaktır. 
+      Ekonomik, orta ve lüks segmentte geniş araç filomuzla 7/24 hizmetinizdeyiz.
+    </p>
+  </section>
+
+  <section id="cars">
+    <h2>Araçlarımız</h2>
+    <div class="cars">
+      <div class="car">
+        <h3>RENAULT CLIO</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>HYUNDAI I20</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>FORD FIESTA</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>FİAT EGEA</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>RENAULT MEGANE</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>JEEP RENEGADE</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>VOLKSWAGEN TIGUAN</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+      <div class="car">
+        <h3>SEAT ATECA</h3>
+        <p>MODEL 2023 | VİTES: MANUEL | YAKIT: BENZİN</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews" class="reviews">
+    <h2>Müşteri Yorumları</h2>
+    <div class="review">
+      <p>"Araç tertemizdi, zamanında teslim edildi. Güler yüzlü hizmet için teşekkür ederim!"</p>
+      <span>- Mehmet Yılmaz</span>
+    </div>
+    <div class="review">
+      <p>"Kırıkkale’de araç kiralayacaksanız tek adres. Uygun fiyat, kaliteli araçlar."</p>
+      <span>- Ayşe Demir</span>
+    </div>
+    <div class="review">
+      <p>"ALFA RENT A CAR sayesinde seyahatim çok rahat geçti. Tavsiye ederim."</p>
+      <span>- Burak Kaya</span>
+    </div>
+  </section>
+
+  <section id="map">
+    <h2>Konumumuz</h2>
+    <iframe 
+      src="https://www.google.com/maps?q=Hüseyin%20Kahya%20Mah.%20Rauf%20Denktaş%20Bulvarı%2039/B%20Kırıkkale%20Merkez&output=embed">
+    </iframe>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>İletişim</h2>
+    <p><strong>Telefon:</strong> 0551 900 06 71</p>
+    <p><strong>E-posta:</strong> <a href="mailto:alfarent7166@gmail.com">alfarent7166@gmail.com</a></p>
+    <p><strong>Adres:</strong> Hüseyin Kahya Mah. Rauf Denktaş Bulvarı No:39/B, Kırıkkale Merkez</p>
+    <a href="tel:+905519000671">Hemen Ara</a>
+  </section>
+
+  <footer>
+    © 2025 ALFA RENT A CAR KIRIKKALE | Tüm Hakları Saklıdır.
+  </footer>
+
+  <a href="https://wa.me/905519000671" target="_blank" class="whatsapp">💬</a>
+
+</body>
+</html>
